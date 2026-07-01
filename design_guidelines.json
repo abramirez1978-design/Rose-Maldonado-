@@ -1,0 +1,164 @@
+{
+  "app_name": "Aura Demo",
+  "personality": "1 iOS-Native Clean",
+  "personality_one_liner": "A grounded, trustworthy, and elegantly tactile digital wallet that feels like premium stationery and natural materials, explicitly labeled as a DEMO.",
+  "color": {
+    "surface": "#FDFDFA",
+    "onSurface": "#1C1C1E",
+    "surfaceSecondary": "#FFFFFF",
+    "onSurfaceSecondary": "#1C1C1E",
+    "surfaceTertiary": "#F2F2F0",
+    "onSurfaceTertiary": "#1C1C1E",
+    "surfaceInverse": "#1C1C1E",
+    "onSurfaceInverse": "#FDFDFA",
+    "brand": "#5A7160",
+    "brandPrimary": "#5A7160",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#E8EBE9",
+    "onBrandSecondary": "#3D4D41",
+    "brandTertiary": "#F4F5F4",
+    "onBrandTertiary": "#5A7160",
+    "success": "#34C759",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FF9F0A",
+    "onWarning": "#FFFFFF",
+    "error": "#FF3B30",
+    "onError": "#FFFFFF",
+    "info": "#1C1C1E",
+    "onInfo": "#FFFFFF",
+    "border": "#E5E5E5",
+    "borderStrong": "#CCCCCC",
+    "divider": "#F0F0F0"
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous vertical breathing room. Cards use md (12) or lg (16) outer padding. Thumb zones respected.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": "true",
+    "do's": [
+      "Hero balance card overlay (frosted glass over abstract botanical texture)",
+      "Bottom tab bar",
+      "Floating action buttons",
+      "Modal scrim entry/exit"
+    ],
+    "dont's": [
+      "Form fields",
+      "Body text regions",
+      "Every list row in the transaction history"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Login",
+      "purpose": "A welcoming, un-intimidating entry point that establishes the botanical/earthy vibe and clearly labels the app as a DEMO.",
+      "states": {
+        "loading": "Subtle spinner centered.",
+        "empty": "N/A",
+        "error": "Inline text or toast."
+      },
+      "layout": "Hero image/logo at the top, clear typography. Large 'Continue with FaceID / Biometrics' primary CTA sticky at bottom. A prominent 'PORTFOLIO DEMO' badge."
+    },
+    {
+      "name": "Home Dashboard",
+      "purpose": "The core operational surface showing balance, recent transactions, and primary actions.",
+      "states": {
+        "loading": "Skeleton cards for transactions.",
+        "empty": "Illustration + 'No recent transactions'.",
+        "error": "Card with 'Failed to load balance' and retry button."
+      },
+      "layout": "Top Header: Profile avatar and 'PORTFOLIO DEMO' watermark. Hero Balance Card: Features abstract green/beige background texture with a glassmorphism overlay, large balance amount (using Mono font if possible). Actions Row: Send, Request, Add Funds. Bottom: Transaction list."
+    },
+    {
+      "name": "Send/Request Money (Wizard Flow)",
+      "purpose": "A step-by-step wizard prioritizing progressive disclosure and clear confirmation.",
+      "states": {
+        "loading": "Spinner during processing.",
+        "empty": "Recent contacts list empty -> 'Add a new contact'.",
+        "error": "Invalid account/contact inline validation."
+      },
+      "layout": "Step 1: Recipient Search with 'Recent Contacts' avatars. Step 2: Large numeric keypad for amount with inline fee calculator. Step 3: Confirmation Summary Card showing masked data and total. Green 'Confirm' button at bottom."
+    },
+    {
+      "name": "Transaction History",
+      "purpose": "A detailed archive of all activities, sortable and scannable.",
+      "states": {
+        "loading": "List skeletons.",
+        "empty": "Illustration + 'No transactions yet'.",
+        "error": "Retry view."
+      },
+      "layout": "Sticky glass header with Segmented filters (All, Sent, Received). List rows must have a minimum 56pt height, using initials avatars (fallback) or real entity logos if available. Amounts clearly legible."
+    },
+    {
+      "name": "Profile/Settings",
+      "purpose": "Manage account preferences and view demo limitations.",
+      "states": {
+        "loading": "Spinner.",
+        "empty": "N/A",
+        "error": "Toast on failed save."
+      },
+      "layout": "Large Avatar at the top. Grouped list rows for settings (Security, Preferences, About). Feature rows use brandTertiary tinted icon containers."
+    }
+  ],
+  "images": {
+    "hero_balance_bg": {
+      "url": "https://images.pexels.com/photos/7135018/pexels-photo-7135018.jpeg",
+      "alt": "Abstract minimalistic pastel gradient texture"
+    },
+    "avatar_john": {
+      "url": "https://images.pexels.com/photos/12446392/pexels-photo-12446392.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Smiling man headshot"
+    },
+    "avatar_sarah": {
+      "url": "https://images.pexels.com/photos/12895422/pexels-photo-12895422.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Smiling woman portrait"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the botanical/earthy green and off-white color palette. NEVER use blue, purple, or indigo anywhere in the app.",
+    "Place a clear, unmissable 'PORTFOLIO DEMO' badge or watermark on the Home Dashboard and Login screens, as requested by the user.",
+    "For the balance/amount numbers, use a Monospace font variant (e.g., Space Grotesk or JetBrains Mono) if possible, to give the app a premium fintech feel while keeping the rest of the typography clean (Plus Jakarta Sans/Geist).",
+    "Implement the 'Send Money' flow as a progressive Wizard (Recipient -> Amount -> Confirmation), not a single long form. Refer to the layout descriptions derived from 2026 UI trends.",
+    "For transaction list items containing branded entities (e.g., Starbucks, Netflix), fetch real logo PNGs if possible or use polished Initials inside a `brandTertiary` tinted circle. Ensure a minimum 56pt height for touch targets.",
+    "Apply the gradient-to-dark scrim pattern (Layer 0: image, Layer 1: linear-gradient, Layer 2: text) over the `hero_balance_bg` texture on the Home screen to guarantee text readability.",
+    "Ensure the Primary CTA buttons are sticky at the bottom with safe-area clearance (thumb zone rule)."
+  ]
+}
