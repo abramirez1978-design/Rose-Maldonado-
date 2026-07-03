@@ -244,13 +244,22 @@ export default function SendScreen() {
           <Text style={styles.successTitle}>{isRequest ? 'Request recorded' : 'Payment sent'}</Text>
           <Text style={styles.successAmount} testID="send-success-amount">{formatUsd(cents)}</Text>
           <Text style={styles.successSub}>{isRequest ? 'From' : 'To'} {selected.name}</Text>
-          <Pressable
-            testID="send-done-button"
-            onPress={() => router.replace('/(tabs)/home')}
-            style={[styles.primaryBtn, { marginTop: spacing.xl, marginHorizontal: spacing.lg }]}
-          >
-            <Text style={styles.primaryBtnText}>Done</Text>
-          </Pressable>
+          <View style={{ width: '100%', paddingHorizontal: spacing.lg, marginTop: spacing.xl, gap: spacing.sm }}>
+            <Pressable
+              testID="send-view-history-button"
+              onPress={() => router.replace('/(tabs)/activity')}
+              style={styles.primaryBtn}
+            >
+              <Text style={styles.primaryBtnText}>View in history</Text>
+            </Pressable>
+            <Pressable
+              testID="send-done-button"
+              onPress={() => router.replace('/(tabs)/home')}
+              style={styles.secondaryBtn}
+            >
+              <Text style={styles.secondaryBtnText}>Back to home</Text>
+            </Pressable>
+          </View>
         </View>
       )}
     </SafeAreaView>
@@ -426,6 +435,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   primaryBtnText: { color: colors.onBrand, fontWeight: '700', fontSize: 16 },
+  secondaryBtn: {
+    backgroundColor: colors.surfaceSecondary,
+    borderRadius: radius.pill,
+    paddingVertical: 16,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  secondaryBtnText: { color: colors.onSurface, fontWeight: '700', fontSize: 16 },
   confirmTitle: { fontSize: 22, fontWeight: '800', color: colors.onSurface, marginBottom: spacing.lg },
   summaryCard: {
     backgroundColor: colors.surfaceSecondary,
