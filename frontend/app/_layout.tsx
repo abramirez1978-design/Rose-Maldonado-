@@ -31,7 +31,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <StatusBar style="dark" />
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#FDFDFA' } }} />
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#E4EDE4' } }} />
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

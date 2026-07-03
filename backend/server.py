@@ -161,7 +161,7 @@ async def login(payload: LoginRequest):
         email=email,
         name=name,
         avatar_initials=initials_from_name(name),
-        balance_cents=250000,  # $2,500.00 starting demo balance
+        balance_cents=2750000,  # $27,500.00 starting demo balance
         created_at=now_utc(),
     )
     await db.users.insert_one(user.dict())
@@ -289,6 +289,17 @@ logging.basicConfig(
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+
+@app.on_event("startup")
+async def bump_demo_balances():
+    # Portfolio-demo balance was bumped to $27,500. Bring every existing
+    # demo user up to at least that amount so the change is visible without
+    # needing to re-register.
+    await db.users.update_many(
+        {"balance_cents": {"$lt": 2750000}},
+        {"$set": {"balance_cents": 2750000}},
+    )
 
 
 @app.on_event("shutdown")

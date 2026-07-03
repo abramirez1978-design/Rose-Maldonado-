@@ -1,25 +1,25 @@
 // Aura Demo theme derived from /app/design_guidelines.json
 export const colors = {
-  surface: '#FDFDFA',
+  surface: '#E4EDE4',
   onSurface: '#1C1C1E',
   surfaceSecondary: '#FFFFFF',
-  surfaceTertiary: '#F2F2F0',
+  surfaceTertiary: '#D6E3D6',
   surfaceInverse: '#1C1C1E',
   onSurfaceInverse: '#FDFDFA',
   brand: '#5A7160',
   brandDark: '#3D4D41',
   onBrand: '#FFFFFF',
-  brandSecondary: '#E8EBE9',
+  brandSecondary: '#C7D6C7',
   onBrandSecondary: '#3D4D41',
-  brandTertiary: '#F4F5F4',
+  brandTertiary: '#DDE8DD',
   onBrandTertiary: '#5A7160',
   success: '#34C759',
   warning: '#FF9F0A',
   error: '#FF3B30',
-  border: '#E5E5E5',
-  borderStrong: '#CCCCCC',
-  divider: '#F0F0F0',
-  muted: '#6E6E70',
+  border: '#B9CBB9',
+  borderStrong: '#9BB19B',
+  divider: '#CFDCCF',
+  muted: '#5E6E5E',
 } as const;
 
 export const spacing = {
