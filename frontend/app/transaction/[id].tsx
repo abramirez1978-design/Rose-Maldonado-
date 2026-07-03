@@ -138,8 +138,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     marginTop: spacing.sm,
   },
-  pillOk: { backgroundColor: '#E7F7EB' },
-  pillWarn: { backgroundColor: '#FFF4E5' },
+  pillOk: { backgroundColor: 'rgba(76,217,100,0.2)' },
+  pillWarn: { backgroundColor: 'rgba(255,184,74,0.2)' },
   statusText: { fontSize: 12, fontWeight: '600', color: colors.onSurface },
   card: {
     backgroundColor: colors.surfaceSecondary,
